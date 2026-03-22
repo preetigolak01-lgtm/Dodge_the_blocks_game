@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dodge The Blocks</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+margin:10px;
+}
+
+#score{
+font-size:20px;
+margin-bottom:10px;
+}
+
+#game{
+width:400px;
+height:500px;
+background:#222;
+margin:auto;
+position:relative;
+overflow:hidden;
+border:3px solid white;
+}
+
+#player{
+width:50px;
+height:50px;
+background:#00cec9;
+position:absolute;
+bottom:10px;
+left:175px;
+border-radius:8px;
+}
+
+.block{
+width:40px;
+height:40px;
+background:#ff4757;
+position:absolute;
+top:0;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚧 Dodge The Blocks</h1>
+<div id="score">Score: 0</div>
+
+<div id="game">
+<div id="player"></div>
+</div>
+
+<script>
+
+const game = document.getElementById("game")
+const player = document.getElementById("player")
+
+let playerX = 175
+let score = 0
+
+document.addEventListener("keydown", movePlayer)
+
+function movePlayer(e){
+
+if(e.key === "ArrowLeft" && playerX > 0){
+playerX -= 30
+}
+
+if(e.key === "ArrowRight" && playerX < 350){
+playerX += 30
+}
+
+player.style.left = playerX + "px"
+
+}
+
+function createBlock(){
+
+const block = document.createElement("div")
+block.classList.add("block")
+
+let blockX = Math.floor(Math.random()*360)
+
+block.style.left = blockX + "px"
+
+game.appendChild(block)
+
+let blockY = 0
+
+const fall = setInterval(function(){
+
+blockY += 5
+block.style.top = blockY + "px"
+
+const playerRect = player.getBoundingClientRect()
+const blockRect = block.getBoundingClientRect()
+
+if(
+blockRect.bottom > playerRect.top &&
+blockRect.left < playerRect.right &&
+blockRect.right > playerRect.left
+){
+
+alert("Game Over! Score: " + score)
+location.reload()
+
+}
+
+if(blockY > 500){
+
+score++
+document.getElementById("score").innerText = "Score: " + score
+
+block.remove()
+clearInterval(fall)
+
+}
+
+},30)
+
+}
+
+setInterval(createBlock,1000)
+
+</script>
+
+</body>
+</html>
